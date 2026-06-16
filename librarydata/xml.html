@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+    <h1>PROFILE</h1>
+    <button class=" btn btn-success">CLICK ME</button>
+    <div id="result"></div>
+
+</body>
+<script>
+    let XHR = new XMLHttpRequest()
+    open("GET","https://randomuser.me/api/profile")
+    send()
+    if(reponse.readystatechange==4 && response.status==200){
+    result.innerHTML += `
+    <img src=${name}">
+    <p>NAME${name}</p>
+    <p> EMAIL${email}</p>
+    <p> LOCATION${location}</p>
+        `
+    }
+    
+
+
+
+</script>
+</html>

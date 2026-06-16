@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>library</title>
+    <!-- bootsrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<body>
+    <h1 class="text-center bg-body-primary text-success">LIBRARY CURD</h1>
+    <br><br>
+    <div class="box">
+        <input type="text" id="bName" placeholder="Enter book name">
+        <input type="text" id="bAuthor" placeholder="Enter Author name">
+        <input type="text" id="bCat" placeholder="Enter Category name">
+        <button  class="btn btn-primary" type="submit" >ADD DETAILS</button>
+        <table class="table my-5">
+            <tr>
+                <th>Book Name</th>
+                <th>Author Name</th>
+                <th>Category Namw</th>
+                <th>Action</th>
+            </tr>
+            <tbody id="tablebody"></tbody>
+        </table>
+    </div>
+    
+</body>
+<script>
+    let details=JSON.parse(localStorage.getItem("details")) || [];
+    function saveAndRender(){
+        localStorage.setItem("details", JSON.stringify(details));
+       renderdetails(details);
+        
+    }
+    // ADD
+function addDetails(){
+    const book=document.getElementById("bName").value.trim();
+    const author=document.getElementById("bAuthor").value.trim();
+    const cate=document.getElementById("bCat").value.trim();
+
+    if(!book || !author || !cate){
+        alert("please fill the fileds");
+        return;
+    }
+    document.getElementById("bName").value="";
+    document.getElementById("bAuthor").value="";
+    document.getElementById("bCat").value="";
+    details.push({book,author,cate});
+    saveAndRender();
+}
+
+// view
+function renderdetails(list){
+    const table=document.getElementById("tablebody");
+    tablebody.innerHTML="";
+    list.forEach((det,index) => {
+         tablebody.innerHTML +=`
+         <tr>
+            <td>${det.book}</td>
+            <td>${det.author}</td>
+            <td>${det.cate}</td>
+            <td>
+                <button onclick="updateDetails(${index})"class=btn btn-success>UPDATE</button>
+                 <button onclick="delDetails(${index})" class=btn btn-danger>DELETE</button>
+                </td>
+            </tr>
+         `
+
+    })
+
+
+}
+//update
+function updateDetails(index){
+    const newbook=prompt("Update book name:" ,details[index].book);
+    const newauth=prompt("Update book name:" ,details[index]. author);
+    const newcate=prompt("Update book name:" ,details[index].cate);
+    if(!newbook && !newauth && !newcate){
+        alert('fill the update');
+        return;
+    }
+    //details.push({newbook,newauth,newcate});
+    details[index]=({book:newbook,author:newauth,cate:newcate});
+    saveAndRender();
+}
+
+//delete
+    function delDetails(index){
+        if(confirm("ARE YOU SURE YOU WANT TO  Delete")){
+            details.splice(index,1);
+        
+        saveAndRender();
+        }
+    }
+    renderdetails(details)
+
+    
+    
+
+</script>
+</html>
